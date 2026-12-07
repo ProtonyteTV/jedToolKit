@@ -1,5 +1,5 @@
 {
-  "version": "27.0.1",
-  "changelog": "jedToolKit 27.0.1 introduces all-new jedAI Widgets for your Home Screen.\n\njedAI Widgets & Redesign: View recent conversations, titles, and timestamps directly from your Home Screen with adaptive layouts, clean card-style rows, tinted badges, and an expanded title style.\n\nLive Sync & Reliability: Automatic real-time updates for new, updated, or deleted chats, alongside clearer error guidance for sync, installation, and sideloading issues.\n\nThis update is recommended for all users.",
+  "version": "27.1",
+  "changelog": "jedToolKit 27.1 introduces a smarter home screen, two new hardware tests, a stronger jedRAMChecker, honest disk speeds, and major stability fixes.\n\nSmarter jedHome & UI: Added a Recent modules row, ranked search, saved category filters, proper Monochrome accent handling on the welcome screen, and a back button with proper keyboard dismissal in jedTerminal Lite.\n\nHardware & System Tools: Added GPS and Barometer tests in jedHWChecker, a live 30s/60s/5m graph, System Memory breakdown, and Memory Lab in jedRAMChecker, Apple Intelligence and live connectivity details in jedPhoneInfo, and direct storage reads in jedDiskChecker.\n\nBenchmarks, Security & Fixes: Updated jedOSSecuCheck to 5.0 with broader detection and fewer false alarms, fixed benchmark cancellation and memory leaks in jedBenchmark 2, and resolved crashes across the app.\n\nThis update is recommended for all users.",
   "url": "https://github.com/ProtonyteTV/jedToolKit/releases"
 }
