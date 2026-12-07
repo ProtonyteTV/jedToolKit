@@ -1,16 +1,25 @@
 # jedToolKit
 
-> What started as a side project is now a growing toolkit for jailed iOS devices.
+> What started as a side project is now a growing toolkit for iOS and Android. No jailbreak or root required.
 
 ![Version](https://img.shields.io/badge/version-27.1%20\(jedIntelligence\)-blue)
 ![iOS Target](https://img.shields.io/badge/iOS-15.0%2B-black)
-![License](https://img.shields.io/badge/Jailbreak-Not%20Required-success)
+![Android](https://img.shields.io/badge/Android-supported-3DDC84)
+![License](https://img.shields.io/badge/Jailbreak%20%2F%20Root-Not%20Required-success)
 
-`jedToolKit` is a modular diagnostics and utility suite designed for **jailed iOS devices** running **iOS 15 and later** — no jailbreak required.
+`jedToolKit` is a modular diagnostics and utility suite for **iPhone** and **Android**. It works within the normal limits of each system, so there is nothing to jailbreak or root. Both apps are on version **27.1**.
+
+| | iOS | Android |
+| :-- | :-- | :-- |
+| **Version** | 27.1 | 27.1 (initial release) |
+| **Jump to** | [iOS](#-ios) | [Android](#-android) |
+| **Download** | [Releases](../../releases) | [Releases](../../releases) |
 
 ---
 
-> **Also on Android:** [jedToolKit 1.0](https://github.com/exosennnn/jedToolKit) (codename **jedIntelligence**). The Android app is **open source**; this repository covers the iOS version only.
+# iOS
+
+> jedToolKit for **jailed iOS devices** running **iOS 15 and later**.
 
 ## What's New in v27.1
 
@@ -76,11 +85,7 @@ See the [full release notes](../../releases) for everything that changed.
 
 </details>
 
----
-
-## Included Modules
-
-`jedToolKit` is organized into focused modules, each designed to handle a specific diagnostic, performance, security, or system-utility task.
+## iOS Modules
 
 | Category         | Module                 | Description                                                                                                                                                                                                                  |
 | :--------------- | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -103,47 +108,35 @@ See the [full release notes](../../releases) for everything that changed.
 |                  | **jedAccount**         | Local profile system with custom usernames, avatars, and module pinning. Nothing leaves the device.                                                                                                                          |
 |                  | **jedOSUpdateChecker** | Native update checker for new `jedToolKit` releases, with **Stable** and **Legacy** release channels.                                                                                                                         |
 
----
-
-## Architecture & Security
-
-### Key Subsystems
+## iOS Architecture & Security
 
 * **`jedOSSecuCheck 5.0` (Core Security Engine):** Evaluates runtime integrity and application health via low-level environmental verification, ensuring safe execution within the sandbox.
 * **`jedUI 6.0` (Presentation Shell):** Powers navigation, theme synchronization, profile management, and dynamic layout rendering.
   *Note: `jedUI 6.0` is an application interface harness and does not modify or extend iOS.*
 
-### Privacy Principles
+### iOS Permissions
 
-* **100% Sandbox Compliant** — Works within strict stock iOS limits.
-* **Offline-First** — Offline Mode is on by default. Zero telemetry, zero tracking, no cloud sync, and no collection of UDIDs, serial numbers, or personal data.
-* **No Servers** — jedPlatforms does not operate any backend, so there is nowhere for user data to be sent.
-* **On-Device AI** — jedAI runs entirely on the device through Apple Intelligence. Prompts and conversations are never sent to jedPlatforms, Apple, or anyone else.
-* **Local Data Only** — Recents, pins, and benchmark and disk test history stay on your device.
-* **Minimal Permissions** — Requested only when a feature needs them:
-  * **Network:** update checks, jedTSSChecker lookups, IPSW downloads, the Wi-Fi test in jedHWChecker, and the `ping` command in jedTerminal Lite.
-  * **Photos:** picking icons in Icon Themer.
-  * **Files:** importing and exporting panic logs and IPSW files, and creating, editing, and extracting ZIPs.
-  * **Biometrics:** the Biometric Test and App Lock.
-  * **Location:** the GPS & Location Test only. Your location stays on your device and is never sent anywhere.
-  * **Motion & Fitness:** the Barometer Test only.
-  * **Camera, Microphone & Bluetooth:** the matching tests in jedHWChecker. Microphone test recordings are temporary and deleted when you leave the test.
+Requested only when a feature needs them:
 
-The full policy is available in the app under **Privacy Policy**.
+* **Network:** update checks, jedTSSChecker lookups, IPSW downloads, the Wi-Fi test in jedHWChecker, and the `ping` command in jedTerminal Lite.
+* **Photos:** picking icons in Icon Themer.
+* **Files:** importing and exporting panic logs and IPSW files, and creating, editing, and extracting ZIPs.
+* **Biometrics:** the Biometric Test and App Lock.
+* **Location:** the GPS & Location Test only. Your location stays on your device and is never sent anywhere.
+* **Motion & Fitness:** the Barometer Test only.
+* **Camera, Microphone & Bluetooth:** the matching tests in jedHWChecker. Microphone test recordings are temporary and deleted when you leave the test.
 
----
+### iOS On-Device AI
 
-## Requirements
+jedAI runs entirely on the device through Apple Intelligence. Prompts and conversations are never sent to jedPlatforms, Apple, or anyone else.
 
-### jedToolKit Core
+## iOS Requirements
 
 ```
 jedToolKit Core
 ├── OS: iOS 15.0 or later
 └── Device: iPhone 6s or later
 ```
-
-### jedAI (Beta)
 
 ```
 jedAI (Beta)
@@ -152,15 +145,113 @@ jedAI (Beta)
 └── Setup: Apple Intelligence enabled + on-device model downloaded
 ```
 
----
+## iOS Updates
 
-## Tech Stack
+The in-app update checker reads `update.json` from this repository and supports **Stable** and **Legacy** release channels.
+
+## iOS Tech Stack
 
 * **Language:** Swift 5+
 * **Frameworks:** SwiftUI, UIKit (hybrid `jedUI` engines), Foundation Models (jedAI)
 * **Low-Level Subsystems:** Darwin C APIs (`host_processor_info`, `task_threads`, `host_statistics64`, `task_info`), Metal API
-* **Developer:** jedPlatforms ([Website](https://jedplatforms.vercel.app))
 
 ---
+
+# Android
+
+> jedToolKit for **Android**, launching as version **27.1** to match jedToolKit for iOS.
+
+## What's New in v27.1
+
+### Initial Release
+
+jedToolKit is now on Android. The first release includes:
+
+* **jedPhoneInfo:** Detailed information about your device, its hardware, system, and network.
+* **jedHWChecker:** Guided hardware tests, including camera, microphone, vibration, Wi-Fi, Cellular/VoLTE, GPS & location, barometer, accelerometer, gyroscope, magnetometer, physical buttons, and battery info.
+* **jedBenchmark 2:** CPU and GPU benchmarks (including OpenGL ES and OpenCL compute) with thermal monitoring and saved history.
+* **jedRAMChecker & jedDiskChecker:** Live memory usage and memory-pressure events, plus storage speed tests with history.
+* **jedTerminal Lite, jedXIP & jedPanicAnalyzer:** A sandboxed terminal, a ZIP archive manager, and an analyzer for your app's crash and exit history.
+* **App Manager (Android only):** Browse installed apps, their details and permissions, and open an app or its system App Info page.
+* **jedOSSecuCheck:** On-device integrity checks. On a compromised device the app falls back to a reduced toolset (Lite mode).
+* **Make It Yours:** Accent color, theme, and a customizable tab bar. App Lock uses your device's screen lock.
+* **Software Update:** Checks for new Android releases from within Settings.
+
+### Why 27.1?
+
+jedToolKit for Android launches as version **27.1** instead of 27.0 so that it matches jedToolKit for iOS, which is also on 27.1. Both apps share the same version number.
+
+## Android Modules
+
+| Category         | Module                 | Description                                                                                                                                                                                                                  |
+| :--------------- | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navigation**   | **jedHome**            | Your home for all modules, with a customizable tab bar.                                                                                                                                                                      |
+| **Diagnostics**  | **jedPhoneInfo**       | Detailed device information covering system, hardware, CPU, memory, battery, thermal, and sensors.                                                                                                                           |
+|                  | **jedRAMChecker**      | Monitors memory usage in real time, including memory-pressure events.                                                                                                                                                        |
+|                  | **jedDiskChecker**     | Measures storage performance with live monitoring, saved history, and a free-space overview.                                                                                                                                 |
+|                  | **jedHWChecker**       | Guided hardware tests, including camera, microphone, vibration, Wi-Fi, Cellular/VoLTE, GPS & location, barometer, accelerometer, gyroscope, magnetometer, physical buttons, and battery info.                                |
+| **Performance**  | **jedBenchmark 2**     | CPU and GPU benchmarks, including OpenGL ES and OpenCL compute, with thermal monitoring that backs off when the phone gets hot, and saved history.                                                                          |
+| **Security**     | **jedOSSecuCheck**     | Offline environment assessment with **Fast** and **Deep Core** scan profiles. Looks for root, hooking and injection frameworks (such as Frida and Xposed), debuggers, and tampering. On a compromised device the app falls back to **Lite mode** with a reduced toolset. Emulators are not scanned. |
+|                  | **App Lock**           | Protects the app with your device's fingerprint, face, PIN, pattern, or password. If you remove your screen lock, the app unlocks instead of trapping you.                                                                  |
+| **Utilities**    | **jedTerminal Lite**   | Sandboxed terminal with real data about your device and the app: device, battery, uptime, storage, memory, and the app's own files.                                                                                          |
+|                  | **jedXIP**             | ZIP archive manager for opening, creating, editing, and extracting archives, with protection against unsafe archive paths.                                                                                                   |
+|                  | **jedPanicAnalyzer**   | Reads the app's own exit history (including stored ANR and native crash traces on Android 11 and later) and its own log lines. It never reads other apps.                                                                    |
+|                  | **App Manager**        | Android only. Lists installed apps that have a launcher icon, with version, size, installer, and permissions, plus shortcuts to open an app or its system App Info page.                                                    |
+|                  | **jedAccount**         | Local profile with a name and photo. Nothing leaves the device.                                                                                                                                                              |
+|                  | **Settings**           | Accent color, theme, tab bar customization, What's New, Security Disclosure, and Software Update.                                                                                                                            |
+
+## Android Architecture & Security
+
+* **`jedOSSecuCheck` (Core Security Engine):** Evaluates runtime integrity and application health. The engine is written in Java and talks to the app through a platform channel.
+* **`jedUI` (Presentation Shell):** Powers navigation, theme synchronization, and profile management. The Android app carries the iOS design across with its own Flutter implementation.
+  *Note: `jedUI` is an application interface harness and does not modify or extend Android.*
+
+### Android Permissions
+
+Requested only when a feature needs them:
+
+* **Internet:** update checks only (it reads a small public version file).
+* **Camera & Microphone:** the matching tests in jedHWChecker. Microphone test recordings are temporary and deleted when you leave the test.
+* **Location:** the GPS & Location Test only. Your location stays on your device and is never sent anywhere.
+* **Bluetooth, Wi-Fi state, network state & phone state:** the matching tests in jedHWChecker and device information in jedPhoneInfo.
+* **Biometrics:** App Lock and the biometric test.
+* **Vibration:** the vibration test.
+* **Package visibility:** App Manager lists apps that have a launcher icon, and jedOSSecuCheck checks whether a known root manager is installed. Neither sends anything anywhere.
+
+## Android Requirements
+
+```
+jedToolKit for Android
+├── OS: Android [minimum version]
+└── Device: Any Android phone or tablet (some tests need the matching hardware, such as a barometer)
+```
+
+Hardware tests that need a sensor your device doesn't have are marked as unavailable instead of failing.
+
+## Android Updates
+
+**Settings → Software Update** reads `update_android.json` from the `main` branch of this repository. It shows the latest version and what changed, and opens the download page when you tap Update Now.
+
+## Android Tech Stack
+
+* **Language:** Dart (Flutter) for the app, Java for the platform channels
+* **Frameworks:** Flutter (Cupertino-style `jedUI`), AndroidX
+* **Low-Level Subsystems:** `/proc` and `/sys` readers, `ApplicationExitInfo`, OpenGL ES 3.1 compute, OpenCL
+
+---
+
+# Privacy Principles (iOS and Android)
+
+* **100% Sandbox Compliant:** Works within the stock limits of iOS and Android.
+* **Offline-First:** Offline Mode is on by default. Zero telemetry, zero tracking, no cloud sync, and no collection of UDIDs, serial numbers, advertising IDs, or personal data.
+* **No Servers:** jedPlatforms does not operate any backend, so there is nowhere for user data to be sent.
+* **Local Data Only:** Recents, pins, and benchmark and disk test history stay on your device.
+* **Minimal Permissions:** Requested only when a feature needs them.
+
+The full policy is available in each app under **Privacy Policy**.
+
+---
+
+**Developer:** jedPlatforms ([Website](https://jedplatforms.vercel.app))
 
 .--- / . / -.. / .. / .- / ....   / .-. / . / -..
