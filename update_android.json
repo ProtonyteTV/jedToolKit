@@ -1,5 +1,5 @@
 {
-  "version": "27.1",
+  "version": "27.1.1",
   "changelog": "Initial release of jedToolKit for Android.\n\n• jedPhoneInfo, jedHWChecker, jedBenchmark 2, jedRAMChecker and jedDiskChecker\n• jedTerminal Lite, jedXIP and jedPanicAnalyzer\n• App Manager (Android only)\n• jedOSSecuCheck on-device integrity checks\n• Accent color, theme and tab bar customization\n\nWhy 27.1? It matches jedToolKit for iOS, which is also on 27.1.",
   "url": "https://github.com/ProtonyteTV/jedToolKit/releases"
 }
