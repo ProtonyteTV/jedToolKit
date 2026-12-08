@@ -12,7 +12,7 @@
 | | iOS | Android |
 | :-- | :-- | :-- |
 | **Version** | 27.1 | 27.1 (initial release) |
-| **Jump to** | [iOS](#-ios) | [Android](#-android) |
+| **Jump to** | [iOS](#ios) | [Android](#android) |
 | **Download** | [Releases](../../releases) | [Releases](../../releases) |
 
 ---
